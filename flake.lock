@@ -36,18 +36,18 @@
         "type": "github"
       }
     },
-    "nixos-26-05": {
+    "nixos-26-11": {
       "locked": {
-        "lastModified": 1795745122,
-        "narHash": "sha256-Gja9/QSid9d+cZFxkfouWo1V75Sm04sSFXQ9ZpwERXs=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -68,18 +68,18 @@
         "type": "github"
       }
     },
-    "nixpkgs-26-05": {
+    "nixpkgs-26-11": {
       "locked": {
-        "lastModified": 1795745122,
-        "narHash": "sha256-Gja9/QSid9d+cZFxkfouWo1V75Sm04sSFXQ9ZpwERXs=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -103,7 +103,7 @@
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs-26-05": "nixpkgs-26-05",
+        "nixpkgs-26-11": "nixpkgs-26-11",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "workers-control": "workers-control"
       }
@@ -141,15 +141,15 @@
     "workers-control": {
       "inputs": {
         "flake-utils": "flake-utils_2",
-        "nixos-26-05": "nixos-26-05",
+        "nixos-26-11": "nixos-26-11",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795905892,
-        "narHash": "sha256-FkVLxTMFhSZrhquWe5Gz1fMmnHcOLgpcKCHTXTXwUVw=",
+        "lastModified": 1796480281,
+        "narHash": "sha256-kwlNUeoBmrwS6+iQZxabP0YvUyOyarlNWJRNoPjzJt0=",
         "owner": "ida-arbeitszeit",
         "repo": "workers-control",
-        "rev": "e615dc15447b23820364f009716e3d2d349bf3b9",
+        "rev": "fb9c54b3f5dd54afdf3c85e60a858729b99164ea",
         "type": "github"
       },
       "original": {
