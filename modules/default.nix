@@ -9,10 +9,13 @@
 }:
 let
   cfg = config.services.workers-control;
-  user = "arbeitszeitapp";
-  group = "arbeitszeitapp";
-  stateDirectory = "/var/lib/arbeitszeitapp";
-  databaseUri = "postgresql:///${user}";
+  inherit (import ./constants.nix)
+    user
+    group
+    databaseName
+    stateDirectory
+    ;
+  databaseUri = "postgresql:///${databaseName}";
   socketDirectory = "/run/workers-control";
   socketPath = "${socketDirectory}/workers-control.sock";
   mailConfigSection = ''
@@ -72,6 +75,7 @@ let
   };
 in
 {
+  imports = [ ./backup.nix ];
   options.services.workers-control = {
     enable = lib.mkEnableOption "workers-control";
     enableHttps = lib.mkEnableOption "HTTPS connections to workers-control app";
@@ -142,7 +146,7 @@ in
     ];
     services.postgresql = {
       enable = true;
-      ensureDatabases = [ user ];
+      ensureDatabases = [ databaseName ];
       ensureUsers = [
         {
           name = user;

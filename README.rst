@@ -16,6 +16,43 @@ and provides access to alembic, a tool for database migrations::
   workers-control-manage --help
 
 
+Backup
+======
+
+``services.workers-control.backup`` writes a dump of
+everything worth backing up into a directory for your backup tool
+(e.g. ``services.restic.backups`` or ``services.borgbackup.jobs``) to
+pick up:
+
+- ``database.dump``: the PostgreSQL database
+- ``secret_key`` and ``password_salt``
+
+Example with restic and an S3 bucket::
+
+  services.workers-control.backup = {
+    enable = true;
+    triggeredBy = [ "restic-backups-offsite.service" ];
+  };
+  services.restic.backups.offsite = {
+    initialize = true;
+    paths = [ config.services.workers-control.backup.directory ];
+    repository = "s3:https://s3.eu-central-1.amazonaws.com/example-bucket/workers-control";
+    passwordFile = "/run/secrets/restic-password";
+    # Contains AWS_ACCESS_KEY_ID=... and AWS_SECRET_ACCESS_KEY=...
+    environmentFile = "/run/secrets/restic-s3-credentials";
+    timerConfig.OnCalendar = "daily";
+    pruneOpts = [ "--keep-daily 7" "--keep-weekly 5" "--keep-monthly 12" ];
+  };
+
+To restore, get the backed up directory back onto the machine
+and run ``workers-control-restore`` as root. It stops the app, replaces
+the database and secrets, runs pending migrations (if ``autoMigrate``
+is enabled) and starts the app again::
+
+  restic-offsite restore latest --target /root/restore
+  workers-control-restore /root/restore/var/backup/workers-control
+
+
 Update dependencies
 ===================
 

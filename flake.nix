@@ -45,6 +45,12 @@
                       MAIL_ADMIN = "admin@mail.server.example";
                     }
                   )}";
+                  services.workers-control.backup.enable = true;
+                  services.workers-control.backup.triggeredBy = [ "fake-backup-tool.service" ];
+                  systemd.services.fake-backup-tool = {
+                    serviceConfig.Type = "oneshot";
+                    script = "test -s ${config.services.workers-control.backup.directory}/database.dump";
+                  };
                 };
               testScript = builtins.readFile testFile;
             };
@@ -71,6 +77,7 @@
             ) { };
           testCases = {
             webserver = makeSimpleTest tests/launchWebserver.py;
+            backup = makeSimpleTest tests/backup.py;
           };
           pythonEnv = pkgs-unstable.python3.withPackages (
             p: with p; [
