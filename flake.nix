@@ -35,6 +35,9 @@
                   services.workers-control.hostName = "localhost";
                   services.workers-control.enableHttps = false;
                   services.workers-control.emailEncryptionType = "tls";
+                  services.workers-control.allowedOverdrawMember = 10;
+                  services.workers-control.acceptableRelativeAccountDeviation = 50;
+                  services.workers-control.payoutFactorCalculationWindow = 90;
                   services.workers-control.emailConfigurationFile = "${nixpkgs.writeText "mailconfig.json" (
                     builtins.toJSON {
                       MAIL_SERVER = "mail.server.example";

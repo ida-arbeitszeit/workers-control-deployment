@@ -17,6 +17,21 @@ for path in ["/", "/static/bulma.css", "/static/main.js"]:
     assert "content-encoding: gzip" in headers.lower(), headers
 machine.succeed("sudo -u arbeitszeitapp workers-control-manage db upgrade head")
 
+
+# Test that module options reach the application configuration
+def assert_app_config(key, expected):
+    output = machine.succeed(
+        f"echo 'print(app.config[\"{key}\"])'"
+        " | sudo -u arbeitszeitapp workers-control-manage shell"
+    )
+    actual = output.replace(">>>", "").strip()
+    assert actual == expected, f"{key} is {actual!r}, expected {expected!r}"
+
+
+assert_app_config("ALLOWED_OVERDRAW_MEMBER", "10")
+assert_app_config("ACCEPTABLE_RELATIVE_ACCOUNT_DEVIATION", "50")
+assert_app_config("PAYOUT_FACTOR_CALCULATION_WINDOW", "90")
+
 # Check if service still works after restarting
 machine.succeed("systemctl restart uwsgi.service")
 machine.wait_for_unit("uwsgi.service")

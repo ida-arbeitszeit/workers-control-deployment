@@ -59,6 +59,9 @@ let
     SERVER_NAME = "${cfg.hostName}";
     AUTO_MIGRATE = ${if cfg.autoMigrate then "True" else "False"}
     DEFAULT_USER_TIMEZONE = "${cfg.defaultUserTimezone}"
+    ALLOWED_OVERDRAW_MEMBER = "${toString cfg.allowedOverdrawMember}"
+    ACCEPTABLE_RELATIVE_ACCOUNT_DEVIATION = ${toString cfg.acceptableRelativeAccountDeviation}
+    PAYOUT_FACTOR_CALCULATION_WINDOW = ${toString cfg.payoutFactorCalculationWindow}
     ${mailConfigSection}
   '';
 
@@ -125,6 +128,37 @@ in
       '';
       example = "Europe/Berlin";
       default = "UTC";
+    };
+    allowedOverdrawMember = lib.mkOption {
+      type = lib.types.either lib.types.ints.unsigned (lib.types.enum [ "unlimited" ]);
+      description = ''
+        How many hours a member's account may be overdrawn when they
+        register a consumption. Set to "unlimited" to allow
+        unlimited overdraw.
+      '';
+      example = "unlimited";
+      default = 0;
+    };
+    acceptableRelativeAccountDeviation = lib.mkOption {
+      type = lib.types.ints.unsigned;
+      description = ''
+        The deviation of an account's balance from zero that is still
+        deemed acceptable, in percent of the account's expected
+        transfer value. For example, a company with a balance of -1000
+        hours on its means-of-production account and plans whose
+        means-of-production costs total 10000 hours deviates by 10%.
+        The application may highlight accounts that deviate by more
+        than this.
+      '';
+      default = 33;
+    };
+    payoutFactorCalculationWindow = lib.mkOption {
+      type = lib.types.ints.positive;
+      description = ''
+        The time window in days over which the payout factor is
+        calculated.
+      '';
+      default = 180;
     };
     autoMigrate = lib.mkOption {
       type = lib.types.bool;
