@@ -72,4 +72,16 @@ that creates a remote branch with updated flake inputs::
   python update_repository.py
 
 
+License
+=======
+
+The code in this repository is distributed under the conditions of
+the MIT license. For the full license text, see the file ``LICENSE``
+contained in this repository.
+
+This does not apply to the `workers control app`_ itself, which is
+licensed separately under the AGPL-3.0-or-later.
+
+
 .. _`nix flake`: https://nixos.wiki/wiki/Flakes
+.. _`workers control app`: https://github.com/ida-arbeitszeit/workers-control
