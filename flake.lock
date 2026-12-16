@@ -70,11 +70,11 @@
     },
     "nixpkgs-26-11": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
+        "lastModified": 1797330049,
+        "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+        "rev": "1a164748c5d5451df848db85587cb879247d700a",
         "type": "github"
       },
       "original": {
@@ -86,11 +86,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -145,11 +145,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797155126,
-        "narHash": "sha256-Em0VxcPDSFl/nr1XGO1OvJEnYVIet8XVmV0eCWhUV/U=",
+        "lastModified": 1797460767,
+        "narHash": "sha256-9CChNVeBV++BBTce3zAQ6/mSnxCSeUKbXmbZWsJmZPM=",
         "owner": "ida-arbeitszeit",
         "repo": "workers-control",
-        "rev": "e4224c4bdcac6b08b909c3ba12ea32ca90ce76a3",
+        "rev": "02a198bf8077e2bd2bb0f68ba30c9829bca31beb",
         "type": "github"
       },
       "original": {
