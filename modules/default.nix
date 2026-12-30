@@ -15,7 +15,7 @@ let
     databaseName
     stateDirectory
     ;
-  databaseUri = "postgresql:///${databaseName}";
+  databaseUri = "postgresql+psycopg:///${databaseName}";
   socketDirectory = "/run/workers-control";
   socketPath = "${socketDirectory}/workers-control.sock";
   mailConfigSection = ''
@@ -32,7 +32,7 @@ let
   '';
   pythonEnv = pkgs.python3.withPackages (p: [
     p.workers-control
-    p.psycopg2
+    p.psycopg
     p.flask
     p.alembic
   ]);
@@ -222,7 +222,7 @@ in
           pythonPackages =
             self: with self; [
               workers-control
-              psycopg2
+              psycopg
             ];
           immediate-uid = user;
           need-app = true;
